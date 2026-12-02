@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libreta del Hecho a mano · Demo</title>
+<meta name="description" content="Demo de la Libreta del Hecho a mano de Emprende Bonito: ventas, stock, costos y precios para quienes hacen velas, jabones y souvenirs.">
+<meta name="theme-color" content="#3E2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cacao:#3E2A22;--crema:#FBF6F0;--dorado:#C8925E;--linea:#E9D8CC;--papel:#FFFDFA;--rubor:#F3E0D6;--salvia:#66704F;--suave:#8A7469;--terracota:#BF7660;--texto:#4A3A33;--ok:#DDE8D3;--ma:#F8E6C4;--no:#F4D0C8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--crema);color:var(--texto);font-family:Montserrat,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:88px}
+.demo{background:var(--cacao);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.demo a{color:#fff;background:var(--terracota);padding:6px 10px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+header{padding:18px 16px 6px;display:flex;align-items:center;gap:12px}
+header .marca{width:46px;height:46px;border-radius:50%;background:var(--rubor);display:grid;place-items:center;font-size:24px;flex:none}
+header h1{font-family:"Playfair Display",serif;font-weight:600;font-size:22px;margin:0;color:var(--cacao)}
+header p{margin:2px 0 0;color:var(--suave);font-size:13px}
+main{padding:8px 16px}
+h2{font-family:"Playfair Display",serif;font-size:19px;color:var(--cacao);margin:18px 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px;min-width:0}
+.kpi b{display:block;font-size:20px;color:var(--cacao);margin-top:4px}
+.kpi span{font-size:12px;color:var(--suave)}
+.kpi.alerta{background:var(--no);border-color:#E7B7AC}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.fila{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fila>div{min-width:0}
+.fila .t{font-weight:600;color:var(--cacao);overflow-wrap:anywhere}
+.sub{font-size:13px;color:var(--suave);margin-top:3px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--rubor);color:var(--cacao);white-space:nowrap}
+.chip.ok{background:var(--ok);color:#3d4a2c}.chip.ma{background:var(--ma);color:#7a5414}.chip.no{background:var(--no);color:#8a3020}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--cacao);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--terracota);border-color:var(--terracota);color:#fff}
+.btn.w{background:#E9F3E4;border-color:#cfe2c6;color:#2f5a2a}
+.btn.full{width:100%;justify-content:center;padding:12px}
+.btn.mas{width:40px;height:40px;justify-content:center;font-size:20px;padding:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:520px}
+nav button{border:0;background:none;padding:9px 2px 10px;font-size:11px;color:var(--suave);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--terracota);font-weight:700}
+.vacio{color:var(--suave);font-size:14px;text-align:center;padding:16px}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--cacao);color:#fff;border-color:var(--cacao)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 4px;border-bottom:1px solid var(--linea)}
+td.n{text-align:right;white-space:nowrap}
+.precio{display:flex;justify-content:space-between;align-items:center;background:var(--cacao);color:#fff;border-radius:12px;padding:12px 14px;margin-top:10px}
+.precio b{font-size:20px}
+input.num{width:96px;text-align:right;border:1px solid var(--linea);border-radius:8px;padding:6px 8px;background:#fff}
+input.num.ch{width:72px}
+.modal{position:fixed;inset:0;background:rgba(62,42,34,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.hoja{background:var(--crema);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 24px;max-height:90vh;overflow:auto}
+.hoja label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.hoja input,.hoja select{width:100%;min-width:0;border:1px solid var(--linea);border-radius:10px;padding:10px;background:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos>div{min-width:0}
+.barra{height:8px;background:var(--rubor);border-radius:99px;overflow:hidden;margin-top:6px}
+.barra div{height:100%;background:var(--terracota)}
+.pie{font-size:12px;color:var(--suave);text-align:center;margin:22px 0 6px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.pie img{width:26px;height:26px;border-radius:50%}
+.aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--cacao);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;display:none;z-index:10;max-width:calc(100vw - 32px);text-align:center}
+.falta{color:#8a3020;font-weight:600;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo"><span>👀 Demo · negocio y datos inventados</span><a id="quiero" href="#" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <header>
+    <div class="marca">🕯️</div>
+    <div><h1>Luz de Lavanda</h1><p>Velas y jabones · Libreta del Hecho a mano</p></div>
+  </header>
+  <main id="vista"></main>
+  <div class="pie"><img src="../logo-eb.jpg" alt=""><span>Hecha por Emprende Bonito · <a href="#" id="reset" style="color:inherit">volver a los datos de ejemplo</a></span></div>
+</div>
+
+<nav><div class="in">
+  <button data-v="hoy" class="on"><i>🏠</i>Hoy</button>
+  <button data-v="ventas"><i>🧾</i>Ventas</button>
+  <button data-v="stock"><i>📦</i>Stock</button>
+  <button data-v="costos"><i>🏷️</i>Costos</button>
+  <button data-v="numeros"><i>📊</i>Números</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="hoja" id="hoja"></div></div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+// Número de la dueña para "Quiero la mía" (formato internacional, sin confirmar)
+const WHATSAPP_EB = "5493472495016";
+const CLAVE = "libreta-hechoamano-demo-v1";
+const CANALES = ["Instagram","Feria","WhatsApp","Local"];
+
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dia = n => { const d = new Date(hoy); d.setDate(d.getDate()+n); return iso(d); };
+
+function ejemplo(){
+  return {
+    ganancia: 0.6, hora: 6000,
+    // p = precio del paquete, q = cuánto trae, ant = precio anterior, s = cuánto te queda, emp = es envase/empaque
+    materiales: [
+      {id:"cer",n:"Cera de soja",u:"g",p:14000,q:1000,ant:12500,s:4200},
+      {id:"pab",n:"Pabilos",u:"u",p:9000,q:100,ant:8200,s:85},
+      {id:"ese",n:"Esencias",u:"ml",p:8500,q:100,ant:7000,s:160},
+      {id:"col",n:"Colorantes",u:"g",p:6000,q:50,ant:6000,s:40},
+      {id:"gli",n:"Base de glicerina",u:"g",p:11000,q:1000,ant:11000,s:2600},
+      {id:"ave",n:"Avena",u:"g",p:3500,q:1000,ant:3500,s:900},
+      {id:"kar",n:"Manteca de karité",u:"g",p:12000,q:500,ant:10000,s:260},
+      {id:"fra",n:"Frascos de vidrio",u:"u",p:18000,q:12,ant:15600,s:14,emp:1},
+      {id:"lat",n:"Latas con tapa",u:"u",p:21600,q:12,ant:21600,s:6,emp:1},
+      {id:"tub",n:"Tubitos para bálsamo",u:"u",p:12500,q:50,ant:12500,s:30,emp:1},
+      {id:"eti",n:"Etiquetas",u:"u",p:4000,q:100,ant:3600,s:120,emp:1},
+      {id:"bol",n:"Bolsitas",u:"u",p:5500,q:100,ant:5500,s:90,emp:1}
+    ],
+    // ing = lo que lleva UNA unidad
+    productos: [
+      {id:"vso",e:"🕯️",n:"Vela de soja 200 g",stock:14,min:6,lote:12,horas:0.3,cobro:12500,ing:[["cer",170],["pab",1],["ese",12],["col",1],["fra",1],["eti",1]]},
+      {id:"vla",e:"🫙",n:"Vela en lata con tapa",stock:3,min:6,lote:12,horas:0.25,cobro:9000,ing:[["cer",120],["pab",1],["ese",8],["col",0.5],["lat",1],["eti",1]]},
+      {id:"jav",e:"🧼",n:"Jabón de avena y miel",stock:22,min:10,lote:20,horas:0.12,cobro:3500,ing:[["gli",90],["ave",8],["ese",1],["col",0.2],["bol",1],["eti",1]]},
+      {id:"jla",e:"💜",n:"Jabón de lavanda",stock:4,min:10,lote:20,horas:0.12,cobro:3200,ing:[["gli",90],["ese",2],["col",0.3],["bol",1],["eti",1]]},
+      {id:"sou",e:"🎁",n:"Souvenir vela mini x10",stock:2,min:1,lote:3,horas:1.5,cobro:22000,ing:[["cer",250],["pab",10],["ese",15],["col",1],["bol",10],["eti",10]]},
+      {id:"bal",e:"👄",n:"Bálsamo de labios",stock:18,min:8,lote:20,horas:0.2,cobro:1500,ing:[["kar",10],["cer",3],["ese",0.3],["tub",1],["eti",1]]}
+    ],
+    ventas: [
+      {id:1,cli:"Marina L.",tel:"",prod:"vso",cant:3,fecha:dia(0),canal:"Instagram",total:37500,sena:15000,estado:"pendiente"},
+      {id:2,cli:"Rocío P.",tel:"",prod:"jav",cant:4,fecha:dia(0),canal:"Instagram",total:14000,sena:0,estado:"listo"},
+      {id:3,cli:"Cande V. (souvenirs cumple)",tel:"",prod:"sou",cant:2,fecha:dia(1),canal:"WhatsApp",total:44000,sena:22000,estado:"pendiente"},
+      {id:4,cli:"Almacén Raíces",tel:"",prod:"vla",cant:6,fecha:dia(2),canal:"Local",total:54000,sena:27000,estado:"pendiente"},
+      {id:5,cli:"Sofi T.",tel:"",prod:"bal",cant:3,fecha:dia(-1),canal:"Feria",total:4500,sena:4500,estado:"entregado"},
+      {id:6,cli:"Lucía G.",tel:"",prod:"vla",cant:2,fecha:dia(-3),canal:"Instagram",total:18000,sena:9000,estado:"entregado"},
+      {id:7,cli:"Dani M.",tel:"",prod:"jla",cant:5,fecha:dia(-4),canal:"Local",total:16000,sena:16000,estado:"entregado"},
+      {id:8,cli:"Ceci R.",tel:"",prod:"vso",cant:2,fecha:dia(-5),canal:"Instagram",total:25000,sena:25000,estado:"entregado"},
+      {id:9,cli:"Feria del Parque",tel:"",prod:"jav",cant:8,fecha:dia(-11),canal:"Feria",total:28000,sena:28000,estado:"entregado"},
+      {id:10,cli:"Vero D.",tel:"",prod:"vso",cant:4,fecha:dia(-19),canal:"WhatsApp",total:50000,sena:50000,estado:"entregado"}
+    ]
+  };
+}
+
+let D;
+try { D = JSON.parse(localStorage.getItem(CLAVE)) || ejemplo(); } catch(e){ D = ejemplo(); }
+if(!D || !D.productos || !D.materiales || !D.ventas) D = ejemplo();
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(D)); } catch(e){} };
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t==null?"":t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pesos = v => "$ " + Math.round(v).toLocaleString("es-AR");
+const cant = v => (Math.round(v*10)/10).toLocaleString("es-AR");
+const mat = id => D.materiales.find(i=>i.id===id);
+const prod = id => D.productos.find(r=>r.id===id);
+const costoPor = (r, emp) => r.ing.reduce((s,[id,c]) => { const i=mat(id); return s + (i && !!i.emp===emp ? c*i.p/i.q : 0); }, 0);
+const costoMat = r => costoPor(r,false);
+const costoEmp = r => costoPor(r,true);
+const costoTotal = r => (costoMat(r)+costoEmp(r))*1.10 + r.horas*D.hora;
+const sugerido = r => costoTotal(r)*(1+D.ganancia);
+const saldo = p => p.total - p.sena;
+const esEnvio = p => p.canal==="Instagram" || p.canal==="WhatsApp";
+const pocoStock = r => r.stock <= r.min;
+const fechaTxt = f => { const d=new Date(f+"T00:00"); const n=Math.round((d-hoy)/864e5);
+  if(n===0) return "Hoy"; if(n===1) return "Mañana"; if(n===-1) return "Ayer";
+  return d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"}); };
+const aviso = t => { const a=$("#aviso"); a.textContent=t; a.style.display="block"; clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.style.display="none",2400); };
+const wa = (tel, txt) => "https://wa.me/" + (tel||"") + "?text=" + encodeURIComponent(txt);
+
+function chipEstado(p){
+  const v = esEnvio(p) ? "Enviado" : "Entregado";
+  if(p.estado==="entregado") return saldo(p)>0 ? `<span class="chip no">${v} · debe</span>` : `<span class="chip ok">${v} y cobrado</span>`;
+  if(p.estado==="listo") return `<span class="chip ma">${esEnvio(p)?"Listo para enviar":"Listo para entregar"}</span>`;
+  return '<span class="chip">Por hacer</span>';
+}
+
+function mensaje(p){
+  const r = prod(p.prod), nom = `${p.cant} × ${r?r.n:""}`, cuando = fechaTxt(p.fecha).toLowerCase();
+  const base = esEnvio(p) ? `¡Hola ${p.cli}! Te aviso que tu pedido de ${nom} sale ${cuando}.` : `¡Hola ${p.cli}! Te recuerdo tu pedido de ${nom} para ${cuando}.`;
+  return base + (saldo(p)>0 ? ` Queda un saldo de ${pesos(saldo(p))}.` : "") + " ¡Gracias! 🕯️";
+}
+
+function tarjetaVenta(p){
+  const r = prod(p.prod), env = esEnvio(p);
+  return `<div class="card">
+    <div class="fila"><div><div class="t">${esc(p.cli)}</div><div class="sub">${p.cant} × ${r?esc(r.n):"?"} · ${env?"envío":"entrega"} ${fechaTxt(p.fecha)} · ${p.canal}</div></div>${chipEstado(p)}</div>
+    <div class="sub">Total ${pesos(p.total)} · ya pagó ${pesos(p.sena)} · <b style="color:${saldo(p)>0?'#8a3020':'#3d4a2c'}">${saldo(p)>0?'falta '+pesos(saldo(p)):'pagado'}</b></div>
+    <div class="acciones">
+      ${p.estado==="pendiente"?`<button class="btn" onclick="estado(${p.id},'listo')">✔ Está listo</button>`:""}
+      ${p.estado!=="entregado"?`<button class="btn" onclick="estado(${p.id},'entregado')">${env?"🚚 Enviado":"📦 Entregado"}</button>`:""}
+      ${saldo(p)>0?`<button class="btn" onclick="cobrar(${p.id})">💵 Cobré el saldo</button>`:""}
+      <a class="btn w" href="${wa(p.tel,mensaje(p))}" target="_blank" rel="noopener">💬 Recordatorio</a>
+    </div></div>`;
+}
+
+const ultimos30 = () => D.ventas.filter(p=>p.fecha>=dia(-29) && p.fecha<=dia(0));
+
+const V = {
+  hoy(){
+    const deHoy = D.ventas.filter(p=>p.fecha<=dia(0) && p.estado!=="entregado");
+    const prox = D.ventas.filter(p=>p.fecha>dia(0) && p.fecha<=dia(3) && p.estado!=="entregado").sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    const porCobrar = D.ventas.reduce((s,p)=>s+saldo(p),0);
+    const semana = D.ventas.filter(p=>p.fecha>=dia(-6) && p.fecha<=dia(0)).reduce((s,p)=>s+p.total,0);
+    const poco = D.productos.filter(pocoStock).length;
+    const porEntregar = D.ventas.filter(p=>p.estado!=="entregado").length;
+    return `
+      <div class="kpis">
+        <div class="kpi"><span>Vendido en 7 días</span><b>${pesos(semana)}</b></div>
+        <div class="kpi ${porCobrar>0?'alerta':''}"><span>Te deben</span><b>${pesos(porCobrar)}</b></div>
+        <div class="kpi ${poco?'alerta':''}"><span>Productos con poco stock</span><b>${poco}</b></div>
+        <div class="kpi"><span>Pedidos por entregar</span><b>${porEntregar}</b></div>
+      </div>
+      <h2>Para hoy</h2>${deHoy.map(tarjetaVenta).join("") || '<div class="vacio">Nada para entregar hoy 🎉</div>'}
+      <h2>Próximos 3 días</h2>${prox.map(tarjetaVenta).join("") || '<div class="vacio">Sin pedidos</div>'}
+      <button class="btn p full" onclick="nuevaVenta()">＋ Anotar una venta</button>`;
+  },
+  ventas(){
+    const f = V.filtro || "pendientes";
+    let l = D.ventas.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    if(f==="pendientes") l = l.filter(p=>p.estado!=="entregado");
+    if(f==="deben") l = l.filter(p=>saldo(p)>0);
+    if(f==="entregadas") l = l.filter(p=>p.estado==="entregado").reverse();
+    const b = (k,t) => `<button class="${f===k?'on':''}" onclick="V.filtro='${k}';ver('ventas')">${t}</button>`;
+    return `<h2>Ventas</h2><div class="seg">${b("pendientes","Por entregar")}${b("deben","Me deben")}${b("entregadas","Entregadas")}${b("todas","Todas")}</div>
+      ${l.map(tarjetaVenta).join("") || '<div class="vacio">No hay ventas acá</div>'}
+      <button class="btn p full" onclick="nuevaVenta()">＋ Anotar una venta</button>`;
+  },
+  stock(){
+    const l = D.productos.slice().sort((a,b)=>(a.stock-a.min)-(b.stock-b.min));
+    return `<h2>Lo que tienes hecho</h2><div class="sub" style="margin:-4px 0 12px">Cuando anotas una venta, el stock baja solo. Cuando haces una tanda, sube y se descuentan los materiales.</div>
+      ${l.map(r=>{
+        const chip = r.stock<=0 ? '<span class="chip no">Sin stock</span>' : pocoStock(r) ? '<span class="chip ma">Poco stock</span>' : '<span class="chip ok">Bien</span>';
+        return `<div class="card"><div class="fila"><div><div class="t">${r.e} ${esc(r.n)}</div><div class="sub">Mínimo que quieres tener: <input class="num ch" inputmode="numeric" value="${r.min}" onchange="setMin('${r.id}',this.value)"></div></div>${chip}</div>
+          <div class="acciones" style="justify-content:space-between">
+            <div class="acciones" style="margin:0"><button class="btn mas" aria-label="Restar uno" onclick="stockMas('${r.id}',-1)">−</button><b style="font-size:20px;min-width:30px;text-align:center;color:var(--cacao)">${r.stock}</b><button class="btn mas" aria-label="Sumar uno" onclick="stockMas('${r.id}',1)">＋</button></div>
+            <button class="btn p" onclick="tanda('${r.id}')">🔥 Hice una tanda</button>
+          </div></div>`;}).join("")}`;
+  },
+  costos(){
+    const vista = V.cvista || "productos";
+    const b = (k,t) => `<button class="${vista===k?'on':''}" onclick="V.cvista='${k}';ver('costos')">${t}</button>`;
+    const seg = `<div class="seg">${b("productos","Mis productos")}${b("materiales","Materiales")}</div>`;
+    if(vista==="materiales"){
+      const l = D.materiales.slice().sort((a,b)=>(b.p/b.ant)-(a.p/a.ant));
+      return `<h2>Costos</h2>${seg}<div class="sub" style="margin:-4px 0 12px">Cuando compras, cambia el precio del paquete. El costo de tus productos se recalcula solo.</div>
+        ${l.map(i=>{ const v=i.p/i.ant-1;
+          return `<div class="card"><div class="fila"><div><div class="t">${esc(i.n)}</div><div class="sub">Paquete de ${i.q.toLocaleString("es-AR")} ${i.u} · ${pesos(i.p/i.q*(i.u==="u"?1:100))} ${i.u==="u"?"c/u":"cada 100 "+i.u}</div></div>
+          ${v>0.0001?`<span class="chip ${v>0.1?'no':'ma'}">subió ${Math.round(v*100)}%</span>`:'<span class="chip ok">igual</span>'}</div>
+          <table><tr><td>Precio del paquete</td><td class="n"><input class="num" inputmode="numeric" value="${i.p}" onchange="setMat('${i.id}',this.value)"></td></tr>
+          <tr><td>Te quedan (${i.u})</td><td class="n"><input class="num" inputmode="decimal" value="${cant(i.s).replace(/\./g,"")}" onchange="setMatStock('${i.id}',this.value)"></td></tr></table></div>`;}).join("")}`;
+    }
+    return `<h2>¿Cuánto cobrar?</h2>${seg}
+      <div class="sub" style="margin:-4px 0 12px">Costo = materiales y empaque + 10% de luz y gastos + tus horas a ${pesos(D.hora)}. Precio = costo + ${Math.round(D.ganancia*100)}% de ganancia.</div>
+      ${D.productos.map(r=>{
+        const c=costoTotal(r), s=sugerido(r);
+        const est = r.cobro>=s ? ['ok','✅ Bien'] : r.cobro>=c ? ['ma','⚠️ Subir precio'] : ['no','🔴 Pierdes plata'];
+        return `<div class="card"><div class="fila"><div class="t">${r.e} ${esc(r.n)}</div><span class="chip ${est[0]}">${est[1]}</span></div>
+          <table>
+            <tr><td>Materiales</td><td class="n">${pesos(costoMat(r))}</td></tr>
+            <tr><td>Envase y empaque</td><td class="n">${pesos(costoEmp(r))}</td></tr>
+            <tr><td>+ 10% de gastos</td><td class="n">${pesos((costoMat(r)+costoEmp(r))*0.10)}</td></tr>
+            <tr><td>Tus horas (${cant(r.horas)} h)</td><td class="n">${pesos(r.horas*D.hora)}</td></tr>
+            <tr><td><b>Costo total</b></td><td class="n"><b>${pesos(c)}</b></td></tr>
+            <tr><td>Lo que cobras hoy</td><td class="n"><input class="num" inputmode="numeric" value="${r.cobro}" onchange="setCobro('${r.id}',this.value)"></td></tr>
+          </table>
+          <div class="precio"><span>Precio sugerido</span><b>${pesos(s)}</b></div>
+          <div class="sub" style="margin-top:6px">Hoy te queda ${pesos(r.cobro-c)} de ganancia por unidad.</div></div>`;
+      }).join("")}
+      <div class="card"><div class="t">Tus valores</div>
+        <table><tr><td>Valor de tu hora</td><td class="n"><input class="num" inputmode="numeric" value="${D.hora}" onchange="D.hora=+this.value||0;guardar();ver('costos',1)"></td></tr>
+        <tr><td>Ganancia que quieres (%)</td><td class="n"><input class="num" inputmode="numeric" value="${Math.round(D.ganancia*100)}" onchange="D.ganancia=(+this.value||0)/100;guardar();ver('costos',1)"></td></tr></table></div>`;
+  },
+  numeros(){
+    const mes = ultimos30();
+    const vendido = mes.reduce((s,p)=>s+p.total,0);
+    const cobrado = mes.reduce((s,p)=>s+p.sena,0);
+    const gastado = mes.reduce((s,p)=>{const r=prod(p.prod);return s+(r?(costoMat(r)+costoEmp(r))*p.cant:0)},0);
+    const porProd = D.productos.map(r=>({n:r.e+" "+r.n,v:mes.filter(p=>p.prod===r.id).reduce((s,p)=>s+p.total,0)})).sort((a,b)=>b.v-a.v);
+    const porCanal = CANALES.map(c=>({n:c,v:mes.filter(p=>p.canal===c).reduce((s,p)=>s+p.total,0)})).sort((a,b)=>b.v-a.v);
+    const barras = l => { const max = Math.max(1,...l.map(x=>x.v));
+      return `<div class="card">${l.map(x=>`<div style="margin:8px 0"><div class="fila"><span>${esc(x.n)}</span><b>${pesos(x.v)}</b></div><div class="barra"><div style="width:${x.v/max*100}%"></div></div></div>`).join("")}</div>`; };
+    return `<h2>Números del último mes</h2><div class="sub" style="margin:-4px 0 12px">Ventas de los últimos 30 días.</div>
+      <div class="kpis">
+        <div class="kpi"><span>Vendido</span><b>${pesos(vendido)}</b></div>
+        <div class="kpi"><span>Ya cobrado</span><b>${pesos(cobrado)}</b></div>
+        <div class="kpi"><span>Gastado en materiales</span><b>${pesos(gastado)}</b></div>
+        <div class="kpi"><span>Te queda (sin tus horas)</span><b>${pesos(vendido-gastado)}</b></div>
+      </div>
+      <h2>Lo que más vendes</h2>${barras(porProd)}
+      <h2>Por canal</h2>${barras(porCanal)}`;
+  }
+};
+
+function ver(v, keep){
+  V.actual = v;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  const y = window.scrollY;
+  $("#vista").innerHTML = V[v]();
+  window.scrollTo(0, keep ? y : 0);
+}
+function estado(id,e){ const p=D.ventas.find(x=>x.id===id); p.estado=e; guardar(); aviso(e==="listo"?"Marcado como listo":(esEnvio(p)?"Marcado como enviado":"Marcado como entregado")); ver(V.actual,1); }
+function cobrar(id){ const p=D.ventas.find(x=>x.id===id); p.sena=p.total; guardar(); aviso("Saldo cobrado 💵"); ver(V.actual,1); }
+function setCobro(id,v){ prod(id).cobro=+v||0; guardar(); ver("costos",1); }
+function setMin(id,v){ prod(id).min=Math.max(0,Math.round(+v||0)); guardar(); ver("stock",1); }
+function stockMas(id,d){ const r=prod(id); r.stock=Math.max(0,r.stock+d); guardar(); ver("stock",1); }
+function setMat(id,v){ const i=mat(id); if(+v>0 && +v!==i.p){ i.ant=i.p; i.p=+v; guardar(); aviso("Precio actualizado: tus costos ya se recalcularon"); } ver("costos",1); }
+function setMatStock(id,v){ const i=mat(id); i.s=Math.max(0,+String(v).replace(",",".")||0); guardar(); ver("costos",1); }
+
+// ---- Anotar una venta ----
+let totalEditado = false;
+function nuevaVenta(){
+  totalEditado = false;
+  const opts = D.productos.map(r=>`<option value="${r.id}">${r.e} ${esc(r.n)} · ${pesos(r.cobro)} (hay ${r.stock})</option>`).join("");
+  const can = CANALES.map(c=>`<option>${c}</option>`).join("");
+  $("#hoja").innerHTML = `<h2 style="margin-top:0">Anotar una venta</h2>
+    <label>Cliente</label><input id="f-cli" placeholder="Nombre">
+    <label>WhatsApp (opcional)</label><input id="f-tel" inputmode="tel" placeholder="Ej: 5493411234567">
+    <label>Producto</label><select id="f-prod" onchange="recalcular()">${opts}</select>
+    <div class="dos"><div><label>Cantidad</label><input id="f-cant" type="number" min="1" value="1" oninput="recalcular()"></div>
+    <div><label>Cómo te escribió</label><select id="f-canal">${can}</select></div></div>
+    <div class="dos"><div><label>Total a cobrar</label><input id="f-total" type="number" min="0" oninput="totalEditado=true"></div>
+    <div><label>Ya pagó (seña)</label><input id="f-sena" type="number" min="0" value="0"></div></div>
+    <label>Día de entrega o envío</label><input id="f-fecha" type="date" value="${dia(1)}">
+    <div class="sub">Al guardar, el stock de ese producto baja solo.</div>
+    <div class="acciones" style="margin-top:16px"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" style="flex:1;justify-content:center" onclick="guardarVenta()">Guardar venta</button></div>`;
+  recalcular();
+  $("#modal").classList.add("on");
+}
+function recalcular(){
+  if(totalEditado) return;
+  const r = prod($("#f-prod").value), n = Math.max(1,+$("#f-cant").value||1);
+  $("#f-total").value = r.cobro*n;
+}
+function cerrar(){ $("#modal").classList.remove("on"); }
+function guardarVenta(){
+  const cli=$("#f-cli").value.trim(); if(!cli){ aviso("Falta el nombre del cliente"); return; }
+  const id=$("#f-prod").value, r=prod(id), n=Math.max(1,Math.round(+$("#f-cant").value||1));
+  const total=Math.max(0,+$("#f-total").value||0);
+  D.ventas.push({id:Date.now(),cli,tel:$("#f-tel").value.replace(/\D/g,""),prod:id,cant:n,fecha:$("#f-fecha").value||dia(1),canal:$("#f-canal").value,total,sena:Math.min(total,Math.max(0,+$("#f-sena").value||0)),estado:"pendiente"});
+  const habia = r.stock; r.stock = Math.max(0,r.stock-n);
+  guardar(); cerrar();
+  aviso(habia<n ? `Venta anotada. Ojo: solo tenías ${habia} de ${r.n}` : (pocoStock(r) ? `Venta anotada. Te quedan ${r.stock}: poco stock` : "Venta anotada ✔ Stock descontado"));
+  ver(V.actual,1);
+}
+
+// ---- Hice una tanda ----
+function tanda(id){
+  const r = prod(id);
+  $("#hoja").innerHTML = `<h2 style="margin-top:0">🔥 Hice una tanda</h2>
+    <div class="sub">${r.e} ${esc(r.n)} · ahora tienes ${r.stock}</div>
+    <label>¿Cuántas unidades hiciste?</label><input id="t-n" type="number" min="1" value="${r.lote}" oninput="vistaTanda('${id}')">
+    <div id="t-vista"></div>
+    <div class="acciones" style="margin-top:16px"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" style="flex:1;justify-content:center" onclick="guardarTanda('${id}')">Sumar al stock</button></div>`;
+  vistaTanda(id);
+  $("#modal").classList.add("on");
+}
+function usoTanda(r,n){ return r.ing.map(([mid,c])=>{ const m=mat(mid); return {m, usa:c*n, falta:Math.max(0,c*n-m.s)}; }); }
+function vistaTanda(id){
+  const r = prod(id), n = Math.max(1,Math.round(+$("#t-n").value||1)), uso = usoTanda(r,n), faltan = uso.filter(x=>x.falta>0);
+  $("#t-vista").innerHTML = `<label>Se descuenta de tus materiales</label><table>${uso.map(x=>`<tr><td>${esc(x.m.n)}</td><td class="n">${cant(x.usa)} ${x.m.u}</td></tr>`).join("")}</table>`
+    + (faltan.length ? `<div class="falta">Te falta: ${faltan.map(x=>esc(x.m.n)).join(", ")}. Igual se suma la tanda y esos materiales quedan en 0.</div>` : "");
+}
+function guardarTanda(id){
+  const r = prod(id), n = Math.max(1,Math.round(+$("#t-n").value||1));
+  usoTanda(r,n).forEach(x=>{ x.m.s = Math.max(0, Math.round((x.m.s-x.usa)*100)/100); });
+  r.stock += n; guardar(); cerrar();
+  aviso(`Sumaste ${n} de ${r.n} y se descontaron los materiales`); ver(V.actual,1);
+}
+
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") cerrar(); });
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
+$("#reset").onclick = e => { e.preventDefault(); D=ejemplo(); guardar(); aviso("Volvimos a los datos de ejemplo"); ver("hoy"); };
+$("#quiero").href = wa(WHATSAPP_EB, "¡Hola! Vi la demo de la Libreta del Hecho a mano y quiero la mía 🕯️");
+ver("hoy");
+</script>
+</body>
+</html>

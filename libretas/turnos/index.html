@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libreta de Turnos · Demo</title>
+<meta name="description" content="Demo de la Libreta de Turnos de Emprende Bonito: agenda, clientas, cobros y precios desde el celu.">
+<meta name="theme-color" content="#3E2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cacao:#3E2A22;--crema:#FBF6F0;--dorado:#C8925E;--linea:#E9D8CC;--papel:#FFFDFA;--rubor:#F3E0D6;--salvia:#66704F;--suave:#8A7469;--terracota:#BF7660;--texto:#4A3A33;--ok:#DDE8D3;--ma:#F8E6C4;--no:#F4D0C8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--crema);color:var(--texto);font-family:Montserrat,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:88px}
+.demo{background:var(--cacao);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.demo a{color:#fff;background:var(--terracota);padding:6px 10px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+header{padding:18px 16px 6px;display:flex;align-items:center;gap:12px}
+header .marca{width:46px;height:46px;border-radius:50%;background:var(--rubor);display:grid;place-items:center;font-size:24px;flex:none}
+header h1{font-family:"Playfair Display",serif;font-weight:600;font-size:22px;margin:0;color:var(--cacao)}
+header p{margin:2px 0 0;color:var(--suave);font-size:13px}
+main{padding:8px 16px}
+h2{font-family:"Playfair Display",serif;font-size:19px;color:var(--cacao);margin:18px 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px;min-width:0}
+.kpi b{display:block;font-size:20px;color:var(--cacao);margin-top:4px}
+.kpi span{font-size:12px;color:var(--suave)}
+.kpi.alerta{background:var(--no);border-color:#E7B7AC}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.fila{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fila>div{min-width:0}
+.fila .t{font-weight:600;color:var(--cacao)}
+.chips{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sub{font-size:13px;color:var(--suave);margin-top:3px}
+.hora{font-size:13px;font-weight:700;color:var(--terracota)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--rubor);color:var(--cacao);white-space:nowrap}
+.chip.ok{background:var(--ok);color:#3d4a2c}.chip.ma{background:var(--ma);color:#7a5414}.chip.no{background:var(--no);color:#8a3020}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--cacao);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--terracota);border-color:var(--terracota);color:#fff}
+.btn.w{background:#E9F3E4;border-color:#cfe2c6;color:#2f5a2a}
+.btn.full{width:100%;justify-content:center;padding:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:520px}
+nav button{border:0;background:none;padding:9px 2px 10px;font-size:11px;color:var(--suave);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--terracota);font-weight:700}
+.vacio{color:var(--suave);font-size:14px;text-align:center;padding:16px}
+.seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--cacao);color:#fff;border-color:var(--cacao)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.dias button{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:7px 0;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;color:var(--suave)}
+.dias button b{font-size:15px;color:var(--cacao)}
+.dias button.on{background:var(--cacao);border-color:var(--cacao);color:#fff}
+.dias button.on b{color:#fff}
+.libre{background:#fff;border-style:dashed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.slot{border:1px solid var(--linea);background:var(--rubor);border-radius:10px;padding:8px 0;font-size:13px;font-weight:600;color:var(--cacao);cursor:pointer}
+.buscar{width:100%;border:1px solid var(--linea);border-radius:12px;padding:11px 12px;background:#fff;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 4px;border-bottom:1px solid var(--linea)}
+td.n{text-align:right;white-space:nowrap}
+.precio{display:flex;justify-content:space-between;align-items:center;background:var(--cacao);color:#fff;border-radius:12px;padding:12px 14px;margin-top:10px}
+.precio b{font-size:20px}
+input.num{width:96px;text-align:right;border:1px solid var(--linea);border-radius:8px;padding:6px 8px;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(62,42,34,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.hoja{background:var(--crema);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 24px;max-height:90vh;overflow:auto}
+.hoja label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.hoja input,.hoja select{width:100%;border:1px solid var(--linea);border-radius:10px;padding:10px;background:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos>div{min-width:0}
+.barra{height:8px;background:var(--rubor);border-radius:99px;overflow:hidden;margin-top:6px}
+.barra div{height:100%;background:var(--terracota)}
+.pie{font-size:12px;color:var(--suave);text-align:center;margin:22px 0 6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.pie img{width:26px;height:26px;border-radius:50%}
+.aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--cacao);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;display:none;z-index:10;max-width:calc(100% - 32px);text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo"><span>👀 Demo · negocio y datos inventados</span><a id="quiero" href="#" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <header>
+    <div class="marca">💅</div>
+    <div><h1>Studio Nácar</h1><p>Uñas y pestañas · Libreta de Turnos</p></div>
+  </header>
+  <main id="vista"></main>
+  <div class="pie"><img src="../logo-eb.jpg" alt=""><span>Hecha por Emprende Bonito · <a href="#" id="reset" style="color:inherit">volver a los datos de ejemplo</a></span></div>
+</div>
+
+<nav><div class="in">
+  <button data-v="hoy" class="on"><i>🏠</i>Hoy</button>
+  <button data-v="agenda"><i>📅</i>Agenda</button>
+  <button data-v="clientas"><i>👩</i>Clientas</button>
+  <button data-v="servicios"><i>💅</i>Servicios</button>
+  <button data-v="numeros"><i>📊</i>Números</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="hoja" id="hoja"></div></div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+// Número de la dueña para "Quiero la mía" (formato internacional, sin confirmar)
+const WHATSAPP_EB = "5493472495016";
+const CLAVE = "libreta-turnos-demo-v1";
+const NEGOCIO = "Studio Nácar";
+const ABRE = 9*60, CIERRA = 19*60, PASO = 30;
+
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dia = n => { const d = new Date(hoy); d.setDate(d.getDate()+n); return iso(d); };
+
+function ejemplo(){
+  // t: id, cli, srv, fecha, hora, estado (sin | conf | atendida | novino), cobrado, precio (el de ese día)
+  let n = 0;
+  const T = (cli,srv,d,hora,estado,cobrado) => ({id:++n,cli,srv,fecha:dia(d),hora,estado,cobrado:!!cobrado,precio:null});
+  const turnos = [
+    // hoy
+    T("c1","esm",0,"09:30","atendida",true),
+    T("c2","lif",0,"11:00","atendida",false),
+    T("c3","ext",0,"14:00","conf"),
+    T("c4","kap",0,"16:30","sin"),
+    T("c5","cej",0,"18:00","sin"),
+    // próximos días
+    T("c7","esc",1,"09:00","conf"),
+    T("c8","esm",1,"12:00","sin"),
+    T("c9","kap",1,"15:00","conf"),
+    T("c2","cej",1,"17:30","sin"),
+    T("c4","ser",2,"10:00","sin"),
+    T("c3","cej",2,"16:00","conf"),
+    T("c5","lif",3,"09:30","sin"),
+    T("c9","esm",3,"14:00","conf"),
+    T("c8","esc",5,"11:00","sin"),
+    // pasados (últimos 30 días)
+    T("c4","lif",-1,"10:00","atendida",true),
+    T("c8","esm",-1,"15:00","atendida",false),
+    T("c3","ext",-2,"11:00","atendida",true),
+    T("c9","kap",-2,"16:30","atendida",true),
+    T("c1","esm",-4,"14:00","atendida",true),
+    T("c5","cej",-4,"09:30","atendida",true),
+    T("c7","esc",-5,"10:00","atendida",true),
+    T("c2","lif",-6,"16:00","atendida",true),
+    T("c9","cej",-6,"09:30","atendida",true),
+    T("c7","esc",-9,"15:00","novino"),
+    T("c4","kap",-10,"11:00","atendida",true),
+    T("c8","ser",-12,"10:00","atendida",true),
+    T("c1","esm",-14,"16:00","atendida",true),
+    T("c3","lif",-15,"14:00","atendida",true),
+    T("c2","esm",-19,"10:00","atendida",true),
+    T("c5","kap",-21,"15:00","atendida",true),
+    T("c9","ext",-24,"11:00","atendida",true),
+    T("c1","cej",-27,"10:00","atendida",true)
+  ];
+  const servicios = [
+    {id:"esm",n:"Esmaltado semipermanente",min:60,mat:1800,precio:14000},
+    {id:"kap",n:"Kapping gel",min:90,mat:3000,precio:22000},
+    {id:"esc",n:"Esculpidas",min:150,mat:6500,precio:32000},
+    {id:"ser",n:"Service de esculpidas",min:120,mat:4000,precio:15000},
+    {id:"lif",n:"Lifting de pestañas",min:75,mat:2500,precio:20000},
+    {id:"ext",n:"Extensiones pelo a pelo",min:150,mat:7000,precio:38000},
+    {id:"cej",n:"Perfilado de cejas",min:30,mat:600,precio:7000}
+  ];
+  turnos.forEach(t => { t.precio = servicios.find(s=>s.id===t.srv).precio; });
+  return {
+    ganancia: 0.6, hora: 6000,
+    // vp / gp / up = visitas, gastado y última visita ANTES de usar la libreta
+    clientas: [
+      {id:"c1",n:"Camila Ríos",tel:"5493415550101",nota:"Le gusta el nude y las uñas cortas",vp:6,gp:84000,up:dia(-60)},
+      {id:"c2",n:"Julieta Fernández",tel:"5493415550102",nota:"Alérgica al gel X, usar el hipoalergénico",vp:3,gp:46000,up:dia(-70)},
+      {id:"c3",n:"Martina Soler",tel:"5493415550103",nota:"Pestañas curvatura D, mirada gatuna",vp:5,gp:150000,up:dia(-50)},
+      {id:"c4",n:"Lucía Gómez",tel:"5493415550104",nota:"Siempre llega 10 min antes",vp:2,gp:30000,up:dia(-55)},
+      {id:"c5",n:"Agustina Paz",tel:"5493415550105",nota:"Trabaja con las manos: uñas cortas, nada de largo",vp:4,gp:52000,up:dia(-48)},
+      {id:"c6",n:"Romina Díaz",tel:"5493415550106",nota:"Le gustan los diseños con piedritas",vp:4,gp:70000,up:dia(-45)},
+      {id:"c7",n:"Valentina Cabrera",tel:"5493415550107",nota:"Prefiere turnos de la mañana. Avisa que se retrasa",vp:7,gp:190000,up:dia(-40)},
+      {id:"c8",n:"Florencia Benítez",tel:"5493415550108",nota:"Rojo clásico para las fiestas",vp:3,gp:41000,up:dia(-52)},
+      {id:"c9",n:"Sol Medina",tel:"5493415550109",nota:"Se hace cejas cada 3 semanas",vp:8,gp:120000,up:dia(-35)},
+      {id:"c10",n:"Paula Navarro",tel:"5493415550110",nota:"Pestañas naturales, sin volumen",vp:3,gp:51000,up:dia(-62)},
+      {id:"c11",n:"Carolina Torres",tel:"5493415550111",nota:"Piel sensible: sin pegamento fuerte",vp:2,gp:36000,up:dia(-38)},
+      {id:"c12",n:"Daniela Vera",tel:"5493415550112",nota:"Viene con su hermana, les hago turno seguido",vp:5,gp:98000,up:dia(-33)}
+    ],
+    servicios, turnos
+  };
+}
+
+let D;
+try { D = JSON.parse(localStorage.getItem(CLAVE)) || ejemplo(); } catch(e){ D = ejemplo(); }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(D)); } catch(e){} };
+
+const $ = s => document.querySelector(s);
+const pesos = v => "$ " + Math.round(v).toLocaleString("es-AR");
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const srv = id => D.servicios.find(s=>s.id===id);
+const cli = id => D.clientas.find(c=>c.id===id);
+const mins = h => { const p=(h||"0:0").split(":"); return (+p[0]||0)*60+(+p[1]||0); };
+const hm = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const durTxt = m => m<60 ? m+" min" : Math.floor(m/60)+" h"+(m%60?" "+(m%60)+" min":"");
+const dur = t => { const s=srv(t.srv); return s ? s.min : PASO; };
+const fin = t => mins(t.hora)+dur(t);
+const costoMat = s => s.mat*1.10;
+const costoTotal = s => costoMat(s) + s.min/60*D.hora;
+const sugerido = s => costoTotal(s)*(1+D.ganancia);
+const fechaObj = f => new Date(f+"T00:00");
+const diasDesde = f => Math.round((hoy-fechaObj(f))/864e5);
+const fechaTxt = f => { const n=Math.round((fechaObj(f)-hoy)/864e5);
+  if(n===0) return "Hoy"; if(n===1) return "Mañana"; if(n===-1) return "Ayer";
+  return fechaObj(f).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"}); };
+const cuandoTxt = f => { const t=fechaTxt(f); return t==="Hoy"?"hoy":t==="Mañana"?"mañana":t==="Ayer"?"ayer":"el "+t; };
+const aviso = t => { const a=$("#aviso"); a.textContent=t; a.style.display="block"; clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.style.display="none",2600); };
+const wa = (tel, txt) => "https://wa.me/" + (tel||"") + "?text=" + encodeURIComponent(txt);
+
+// Datos de cada clienta: lo de antes + lo que se fue anotando
+function stats(c){
+  const a = D.turnos.filter(t=>t.cli===c.id && t.estado==="atendida");
+  const ultima = a.reduce((m,t)=>t.fecha>m?t.fecha:m, c.up||"");
+  return { visitas:(c.vp||0)+a.length, gastado:(c.gp||0)+a.reduce((s,t)=>s+t.precio,0), ultima };
+}
+const tieneTurnoFuturo = c => D.turnos.some(t=>t.cli===c.id && t.fecha>=dia(0) && (t.estado==="sin"||t.estado==="conf"));
+const sinVolver = c => { const u=stats(c).ultima; return !!u && diasDesde(u)>30 && !tieneTurnoFuturo(c); };
+const haceTxt = n => n<=0 ? "hoy" : n===1 ? "ayer" : "hace "+n+" días";
+
+function solapaCon(fecha, ini, dura, ignorar){
+  return D.turnos.find(t => t.fecha===fecha && t.estado!=="novino" && t.id!==ignorar && ini < fin(t) && mins(t.hora) < ini+dura);
+}
+
+function chipsTurno(t){
+  let e;
+  if(t.estado==="conf") e='<span class="chip ok">Confirmado</span>';
+  else if(t.estado==="sin") e='<span class="chip ma">Sin confirmar</span>';
+  else if(t.estado==="novino") e='<span class="chip no">No vino</span>';
+  else e='<span class="chip">Atendida</span>';
+  if(t.estado==="atendida") e += t.cobrado ? '<span class="chip ok">Cobrado</span>' : '<span class="chip no">Debe '+pesos(t.precio)+'</span>';
+  return e;
+}
+
+function tarjetaTurno(t){
+  const s=srv(t.srv), c=cli(t.cli);
+  if(!s || !c) return "";
+  const msg = `¡Hola ${c.n.split(" ")[0]}! Te recuerdo tu turno de ${s.n} ${cuandoTxt(t.fecha)} a las ${t.hora} en ${NEGOCIO}. ¿Me confirmas? 💅`;
+  const abierto = t.estado==="sin" || t.estado==="conf";
+  return `<div class="card">
+    <div class="fila"><div><div class="hora">${t.hora} a ${hm(fin(t))}</div><div class="t">${esc(c.n)}</div><div class="sub">${esc(s.n)} · ${durTxt(s.min)} · ${pesos(t.precio)}</div></div><div class="chips">${chipsTurno(t)}</div></div>
+    <div class="acciones">
+      ${t.estado==="sin"?`<button class="btn" onclick="setEstado(${t.id},'conf')">✔ Confirmó</button>`:""}
+      ${abierto?`<button class="btn" onclick="setEstado(${t.id},'atendida')">✅ Atendida</button>`:""}
+      ${t.estado==="atendida"&&!t.cobrado?`<button class="btn p" onclick="cobrar(${t.id})">💵 Cobré</button>`:""}
+      ${abierto?`<button class="btn" onclick="setEstado(${t.id},'novino')">✖ No vino</button>`:""}
+      ${abierto?`<a class="btn w" href="${wa(c.tel,msg)}" target="_blank" rel="noopener">💬 Recordatorio</a>`:""}
+    </div></div>`;
+}
+
+const V = {
+  hoy(){
+    const deHoy = D.turnos.filter(t=>t.fecha===dia(0)).sort((a,b)=>a.hora.localeCompare(b.hora));
+    const activos = deHoy.filter(t=>t.estado!=="novino").length;
+    const debe = D.turnos.filter(t=>t.estado==="atendida" && !t.cobrado).reduce((s,t)=>s+t.precio,0);
+    const sem = D.turnos.filter(t=>t.estado==="atendida" && t.fecha>=dia(-6) && t.fecha<=dia(0)).reduce((s,t)=>s+t.precio,0);
+    const lejos = D.clientas.filter(sinVolver).length;
+    return `
+      <div class="kpis">
+        <div class="kpi"><span>Turnos de hoy</span><b>${activos}</b></div>
+        <div class="kpi ${debe>0?'alerta':''}"><span>Te deben</span><b>${pesos(debe)}</b></div>
+        <div class="kpi"><span>Facturado en 7 días</span><b>${pesos(sem)}</b></div>
+        <div class="kpi ${lejos?'alerta':''}"><span>Clientas que no vuelven hace +30 días</span><b>${lejos}</b></div>
+      </div>
+      <h2>Tu día</h2>${deHoy.map(tarjetaTurno).join("") || '<div class="vacio">No tienes turnos hoy 🎉</div>'}
+      <button class="btn p full" onclick="nuevoTurno(dia(0))">＋ Dar un turno</button>`;
+  },
+  agenda(){
+    const sel = V.d || 0, f = dia(sel);
+    const tira = Array.from({length:7},(_,i)=>{
+      const d = fechaObj(dia(i));
+      const arriba = i===0 ? "Hoy" : i===1 ? "Mañ." : d.toLocaleDateString("es-AR",{weekday:"short"}).replace(".","");
+      return `<button class="${i===sel?'on':''}" onclick="V.d=${i};ver('agenda')">${arriba}<b>${d.getDate()}</b></button>`;
+    }).join("");
+    const lista = D.turnos.filter(t=>t.fecha===f).sort((a,b)=>a.hora.localeCompare(b.hora));
+    const libres = (a,b) => {
+      if(b-a < PASO) return "";
+      const bt=[]; for(let m=a; m+PASO<=b; m+=PASO) bt.push(`<button class="slot" onclick="nuevoTurno('${f}','${hm(m)}')">${hm(m)}</button>`);
+      return `<div class="card libre"><div class="sub" style="margin-top:0"><b>Libre</b> de ${hm(a)} a ${hm(b)} · ${durTxt(b-a)}. Toca una hora para dar un turno.</div><div class="slots">${bt.join("")}</div></div>`;
+    };
+    let h = "", t = ABRE;
+    lista.forEach(x => {
+      if(x.estado!=="novino"){
+        if(mins(x.hora) > t) h += libres(t, mins(x.hora));
+        t = Math.max(t, fin(x));
+      }
+      h += tarjetaTurno(x);
+    });
+    if(t < CIERRA) h += libres(t, CIERRA);
+    return `<h2>Agenda</h2><div class="dias">${tira}</div>
+      <div class="sub" style="margin:-4px 0 10px">${fechaTxt(f)} · atiendes de ${hm(ABRE)} a ${hm(CIERRA)}</div>
+      ${h}
+      <button class="btn p full" onclick="nuevoTurno('${f}')">＋ Dar un turno</button>`;
+  },
+  clientas(){
+    return `<h2>Clientas</h2>
+      <input class="buscar" id="q" placeholder="Buscar por nombre o nota" value="${esc(V.q||"")}" oninput="V.q=this.value;pintarClientas()">
+      <div id="lista"></div>`;
+  },
+  servicios(){
+    return `<h2>¿Cuánto cobrar?</h2>
+      <div class="sub" style="margin:-4px 0 12px">Costo = materiales + 10% de gastos + tu tiempo a ${pesos(D.hora)} la hora. Precio sugerido = costo + ${Math.round(D.ganancia*100)}% de ganancia. Cambia un precio y verás al instante si te conviene.</div>
+      ${D.servicios.map(s=>{
+        const c=costoTotal(s), g=sugerido(s);
+        const est = s.precio>=g ? ['ok','✅ Bien'] : s.precio>=c ? ['ma','⚠️ Subir precio'] : ['no','🔴 Pierdes plata'];
+        return `<div class="card"><div class="fila"><div><div class="t">${esc(s.n)}</div><div class="sub">Dura ${durTxt(s.min)}</div></div><span class="chip ${est[0]}">${est[1]}</span></div>
+          <table>
+            <tr><td>Materiales</td><td class="n"><input class="num" inputmode="numeric" value="${s.mat}" onchange="setMat('${s.id}',this.value)"></td></tr>
+            <tr><td>Tu tiempo (${durTxt(s.min)})</td><td class="n">${pesos(s.min/60*D.hora)}</td></tr>
+            <tr><td><b>Costo total</b></td><td class="n"><b>${pesos(c)}</b></td></tr>
+            <tr><td>Lo que cobras hoy</td><td class="n"><input class="num" inputmode="numeric" value="${s.precio}" onchange="setPrecio('${s.id}',this.value)"></td></tr>
+          </table>
+          <div class="precio"><span>Precio sugerido</span><b>${pesos(g)}</b></div></div>`;
+      }).join("")}
+      <div class="card"><div class="t">Tus valores</div>
+        <table><tr><td>Valor de tu hora</td><td class="n"><input class="num" inputmode="numeric" value="${D.hora}" onchange="D.hora=+this.value||0;guardar();ver('servicios')"></td></tr>
+        <tr><td>Ganancia que quieres (%)</td><td class="n"><input class="num" inputmode="numeric" value="${Math.round(D.ganancia*100)}" onchange="D.ganancia=(+this.value||0)/100;guardar();ver('servicios')"></td></tr></table></div>`;
+  },
+  numeros(){
+    const mes = D.turnos.filter(t=>t.fecha>=dia(-29) && t.fecha<=dia(0));
+    const aten = mes.filter(t=>t.estado==="atendida");
+    const fact = aten.reduce((s,t)=>s+t.precio,0);
+    const cobr = aten.filter(t=>t.cobrado).reduce((s,t)=>s+t.precio,0);
+    const aus = mes.filter(t=>t.estado==="novino");
+    const perdido = aus.reduce((s,t)=>s+t.precio,0);
+    const porSrv = D.servicios.map(s=>({n:s.n,v:aten.filter(t=>t.srv===s.id).length})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+    const maxS = Math.max(1,...porSrv.map(x=>x.v));
+    const nombres = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+    const porDia = [1,2,3,4,5,6,0].map(k=>({n:nombres[k],v:mes.filter(t=>t.estado!=="novino" && fechaObj(t.fecha).getDay()===k).length})).sort((a,b)=>b.v-a.v);
+    const maxD = Math.max(1,...porDia.map(x=>x.v));
+    const barras = (l,u) => l.map(x=>`<div style="margin:8px 0"><div class="fila"><span>${x.n}</span><b>${x.v} ${u}${x.v===1?"":"s"}</b></div><div class="barra"><div style="width:${x.v/(l===porSrv?maxS:maxD)*100}%"></div></div></div>`).join("");
+    return `<h2>Números del mes</h2><div class="sub" style="margin:-4px 0 12px">Últimos 30 días, hasta hoy.</div>
+      <div class="kpis">
+        <div class="kpi"><span>Facturado</span><b>${pesos(fact)}</b></div>
+        <div class="kpi"><span>Cobrado</span><b>${pesos(cobr)}</b></div>
+        <div class="kpi"><span>Turnos atendidos</span><b>${aten.length}</b></div>
+        <div class="kpi ${aus.length?'alerta':''}"><span>Ausencias ("No vino")</span><b>${aus.length}</b></div>
+        <div class="kpi ${perdido?'alerta':''}" style="grid-column:1/-1"><span>Plata que perdiste por ausencias</span><b>${pesos(perdido)}</b></div>
+      </div>
+      <h2>Servicios más pedidos</h2>
+      <div class="card">${barras(porSrv,"turno")||'<div class="vacio">Todavía no hay datos</div>'}</div>
+      <h2>Días con más turnos</h2>
+      <div class="card">${barras(porDia,"turno")}</div>`;
+  }
+};
+
+function pintarClientas(){
+  const q = (V.q||"").trim().toLowerCase();
+  const l = D.clientas.map(c=>({c,s:stats(c)}))
+    .filter(x=>!q || (x.c.n+" "+(x.c.nota||"")).toLowerCase().includes(q))
+    .sort((a,b)=>b.s.ultima.localeCompare(a.s.ultima));
+  $("#lista").innerHTML = l.map(({c,s})=>{
+    const n = s.ultima ? diasDesde(s.ultima) : 0;
+    const lejos = sinVolver(c);
+    const msg = `¡Hola ${c.n.split(" ")[0]}! Te extrañamos en ${NEGOCIO} 💅 ¿Quieres que te reserve un turno esta semana? Dime qué día te queda cómodo.`;
+    return `<div class="card">
+      <div class="fila"><div><div class="t">${esc(c.n)}</div><div class="sub">WhatsApp ${esc(c.tel)}</div></div>${lejos?`<span class="chip no">Hace ${n} días que no viene</span>`:""}</div>
+      <div class="sub">Última visita: ${haceTxt(n)} · ${s.visitas} visitas · gastó ${pesos(s.gastado)}</div>
+      ${c.nota?`<div class="sub">📝 ${esc(c.nota)}</div>`:""}
+      <div class="acciones">
+        <button class="btn" onclick="nuevoTurno(dia(1),'','${c.id}')">＋ Dar turno</button>
+        ${lejos?`<a class="btn w" href="${wa(c.tel,msg)}" target="_blank" rel="noopener">💬 Te extrañamos</a>`:""}
+      </div></div>`;
+  }).join("") || '<div class="vacio">No encontré a nadie con ese nombre</div>';
+}
+
+function ver(v){
+  V.actual = v;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  $("#vista").innerHTML = V[v]();
+  if(v==="clientas") pintarClientas();
+  window.scrollTo(0,0);
+}
+function refrescar(){ const y=window.scrollY; ver(V.actual); window.scrollTo(0,y); }
+
+function setEstado(id,e){
+  const t=D.turnos.find(x=>x.id===id); t.estado=e; if(e==="novino") t.cobrado=false;
+  guardar();
+  aviso(e==="conf"?"Marcado como confirmado ✔":e==="atendida"?"Marcada como atendida ✅":"Marcado como \"No vino\"");
+  refrescar();
+}
+function cobrar(id){ D.turnos.find(x=>x.id===id).cobrado=true; guardar(); aviso("Cobrado 💵"); refrescar(); }
+function setPrecio(id,v){ const s=srv(id); if(+v>0){ s.precio=+v; guardar(); aviso("Precio actualizado"); } refrescar(); }
+function setMat(id,v){ const s=srv(id); if(+v>=0 && v!==""){ s.mat=+v; guardar(); aviso("Materiales actualizados"); } refrescar(); }
+
+function nuevoTurno(fecha, hora, cliId){
+  const co = D.clientas.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}" ${c.id===cliId?"selected":""}>${esc(c.n)}</option>`).join("");
+  const so = D.servicios.map(s=>`<option value="${s.id}">${esc(s.n)} · ${durTxt(s.min)} · ${pesos(s.precio)}</option>`).join("");
+  $("#hoja").innerHTML = `<h2 style="margin-top:0">Dar un turno</h2>
+    <label>Clienta</label><select id="f-cli" onchange="$('#f-nueva').style.display=this.value==='__nueva'?'block':'none'">${co}<option value="__nueva">＋ Clienta nueva</option></select>
+    <div id="f-nueva" style="display:none"><label>Nombre</label><input id="f-nom" placeholder="Nombre y apellido">
+    <label>WhatsApp (opcional)</label><input id="f-tel" inputmode="tel" placeholder="Ej: 5493411234567"></div>
+    <label>Servicio</label><select id="f-srv">${so}</select>
+    <div class="dos"><div><label>Día</label><input id="f-fecha" type="date" value="${fecha||dia(0)}"></div>
+    <div><label>Hora</label><input id="f-hora" type="time" step="900" value="${hora||"10:00"}"></div></div>
+    <div class="sub">La duración se toma del servicio y no puede pisarse con otro turno.</div>
+    <div class="acciones" style="margin-top:16px"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" style="flex:1;justify-content:center" onclick="guardarTurno()">Guardar turno</button></div>`;
+  $("#modal").classList.add("on");
+}
+function cerrar(){ $("#modal").classList.remove("on"); }
+function guardarTurno(){
+  let cid = $("#f-cli").value;
+  const fecha = $("#f-fecha").value, hora = $("#f-hora").value, sid = $("#f-srv").value;
+  if(!fecha || !hora){ aviso("Falta el día o la hora"); return; }
+  if(cid==="__nueva" && !$("#f-nom").value.trim()){ aviso("Falta el nombre de la clienta"); return; }
+  const s = srv(sid), ini = mins(hora);
+  if(ini < ABRE || ini+s.min > CIERRA){ aviso("Ese turno queda fuera del horario ("+hm(ABRE)+" a "+hm(CIERRA)+")"); return; }
+  const otro = solapaCon(fecha, ini, s.min);
+  if(otro){ const oc=cli(otro.cli); aviso("Ese horario se pisa con el turno de "+(oc?oc.n.split(" ")[0]:"otra clienta")+" ("+otro.hora+" a "+hm(fin(otro))+")"); return; }
+  if(cid==="__nueva"){
+    cid = "c"+Date.now();
+    D.clientas.push({id:cid,n:$("#f-nom").value.trim(),tel:$("#f-tel").value.replace(/\D/g,""),nota:"",vp:0,gp:0,up:""});
+  }
+  D.turnos.push({id:Date.now(),cli:cid,srv:sid,fecha,hora,estado:"sin",cobrado:false,precio:s.precio});
+  const idx = Math.round((fechaObj(fecha)-hoy)/864e5);
+  if(V.actual==="agenda" && idx>=0 && idx<=6) V.d = idx;
+  guardar(); cerrar(); aviso("Turno guardado ✔"); refrescar();
+}
+
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") cerrar(); });
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
+$("#reset").onclick = e => { e.preventDefault(); D=ejemplo(); V.d=0; V.q=""; guardar(); aviso("Volvimos a los datos de ejemplo"); ver("hoy"); };
+$("#quiero").href = wa(WHATSAPP_EB, "¡Hola! Vi la demo de la Libreta de Turnos y quiero la mía 💅");
+ver("hoy");
+</script>
+</body>
+</html>

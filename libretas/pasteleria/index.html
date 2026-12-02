@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libreta de la Pastelería · Demo</title>
+<meta name="description" content="Demo de la Libreta de la Pastelería de Emprende Bonito: pedidos, cobros y precios desde el celu.">
+<meta name="theme-color" content="#3E2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cacao:#3E2A22;--crema:#FBF6F0;--dorado:#C8925E;--linea:#E9D8CC;--papel:#FFFDFA;--rubor:#F3E0D6;--salvia:#66704F;--suave:#8A7469;--terracota:#BF7660;--texto:#4A3A33;--ok:#DDE8D3;--ma:#F8E6C4;--no:#F4D0C8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--crema);color:var(--texto);font-family:Montserrat,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:88px}
+.demo{background:var(--cacao);color:#fff;font-size:12.5px;padding:8px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.demo a{color:#fff;background:var(--terracota);padding:6px 10px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+header{padding:18px 16px 6px;display:flex;align-items:center;gap:12px}
+header .marca{width:46px;height:46px;border-radius:50%;background:var(--rubor);display:grid;place-items:center;font-size:24px;flex:none}
+header h1{font-family:"Playfair Display",serif;font-weight:600;font-size:22px;margin:0;color:var(--cacao)}
+header p{margin:2px 0 0;color:var(--suave);font-size:13px}
+main{padding:8px 16px}
+h2{font-family:"Playfair Display",serif;font-size:19px;color:var(--cacao);margin:18px 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:20px;color:var(--cacao);margin-top:4px}
+.kpi span{font-size:12px;color:var(--suave)}
+.kpi.alerta{background:var(--no);border-color:#E7B7AC}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.fila{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fila .t{font-weight:600;color:var(--cacao)}
+.sub{font-size:13px;color:var(--suave);margin-top:3px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--rubor);color:var(--cacao);white-space:nowrap}
+.chip.ok{background:var(--ok);color:#3d4a2c}.chip.ma{background:var(--ma);color:#7a5414}.chip.no{background:var(--no);color:#8a3020}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--cacao);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--terracota);border-color:var(--terracota);color:#fff}
+.btn.w{background:#E9F3E4;border-color:#cfe2c6;color:#2f5a2a}
+.btn.full{width:100%;justify-content:center;padding:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:520px}
+nav button{border:0;background:none;padding:9px 2px 10px;font-size:11px;color:var(--suave);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--terracota);font-weight:700}
+.vacio{color:var(--suave);font-size:14px;text-align:center;padding:16px}
+.seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.seg button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--cacao);color:#fff;border-color:var(--cacao)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 4px;border-bottom:1px solid var(--linea)}
+td.n{text-align:right;white-space:nowrap}
+.precio{display:flex;justify-content:space-between;align-items:center;background:var(--cacao);color:#fff;border-radius:12px;padding:12px 14px;margin-top:10px}
+.precio b{font-size:20px}
+input.num{width:96px;text-align:right;border:1px solid var(--linea);border-radius:8px;padding:6px 8px;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(62,42,34,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.hoja{background:var(--crema);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 24px;max-height:90vh;overflow:auto}
+.hoja label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.hoja input,.hoja select{width:100%;border:1px solid var(--linea);border-radius:10px;padding:10px;background:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.barra{height:8px;background:var(--rubor);border-radius:99px;overflow:hidden;margin-top:6px}
+.barra div{height:100%;background:var(--terracota)}
+.pie{font-size:12px;color:var(--suave);text-align:center;margin:22px 0 6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.pie img{width:26px;height:26px;border-radius:50%}
+.aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--cacao);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo"><span>👀 Demo · negocio y datos inventados</span><a id="quiero" href="#" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <header>
+    <div class="marca">🧁</div>
+    <div><h1>Dulce Abril</h1><p>Libreta de la Pastelería</p></div>
+  </header>
+  <main id="vista"></main>
+  <div class="pie"><img src="../logo-eb.jpg" alt=""><span>Hecha por Emprende Bonito · <a href="#" id="reset" style="color:inherit">volver a los datos de ejemplo</a></span></div>
+</div>
+
+<nav><div class="in">
+  <button data-v="hoy" class="on"><i>🏠</i>Hoy</button>
+  <button data-v="pedidos"><i>📋</i>Pedidos</button>
+  <button data-v="precios"><i>🏷️</i>Precios</button>
+  <button data-v="insumos"><i>🛒</i>Insumos</button>
+  <button data-v="numeros"><i>📊</i>Números</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="hoja" id="hoja"></div></div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+// Número de la dueña para "Quiero la mía" (formato internacional, sin confirmar)
+const WHATSAPP_EB = "5493472495016";
+const CLAVE = "libreta-pasteleria-demo-v1";
+
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const dia = n => { const d = new Date(hoy); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+
+function ejemplo(){
+  return {
+    ganancia: 0.6, hora: 4000,
+    insumos: [
+      {id:"har",n:"Harina 0000",u:"g",p:1500,q:1000,ant:1300},
+      {id:"azu",n:"Azúcar",u:"g",p:1400,q:1000,ant:1400},
+      {id:"man",n:"Manteca",u:"g",p:3200,q:200,ant:2700},
+      {id:"hue",n:"Huevos",u:"u",p:7500,q:30,ant:6900},
+      {id:"lec",n:"Leche",u:"ml",p:1600,q:1000,ant:1500},
+      {id:"cho",n:"Chocolate cobertura",u:"g",p:18000,q:1000,ant:15000},
+      {id:"dul",n:"Dulce de leche repostero",u:"g",p:6500,q:1000,ant:6000},
+      {id:"cre",n:"Crema de leche",u:"ml",p:5200,q:500,ant:4800},
+      {id:"mai",n:"Maicena",u:"g",p:2200,q:1000,ant:2200},
+      {id:"caj",n:"Caja de torta",u:"u",p:1200,q:1,ant:1000},
+      {id:"pir",n:"Pirotines",u:"u",p:3000,q:100,ant:3000}
+    ],
+    recetas: [
+      {id:"tor",n:"Torta chocolate y dulce de leche",rinde:12,horas:3,cobro:42000,ing:[["har",300],["azu",300],["man",200],["hue",4],["lec",250],["dul",500],["cho",200],["cre",200],["caj",1]]},
+      {id:"cup",n:"Cupcakes x12",rinde:12,horas:2,cobro:30000,ing:[["har",250],["azu",200],["man",150],["hue",3],["lec",120],["cre",300],["pir",12]]},
+      {id:"alf",n:"Alfajores de maicena x24",rinde:24,horas:2.5,cobro:20000,ing:[["mai",300],["har",200],["man",200],["azu",150],["hue",3],["dul",500]]}
+    ],
+    pedidos: [
+      {id:1,cli:"Laura M.",tel:"",prod:"tor",cant:1,fecha:dia(0),hora:"17:00",total:42000,sena:20000,estado:"listo"},
+      {id:2,cli:"Cumple de Tomi",tel:"",prod:"cup",cant:2,fecha:dia(0),hora:"19:30",total:60000,sena:30000,estado:"pendiente"},
+      {id:3,cli:"Sofía R.",tel:"",prod:"alf",cant:1,fecha:dia(1),hora:"10:00",total:20000,sena:0,estado:"pendiente"},
+      {id:4,cli:"Oficina Norte",tel:"",prod:"alf",cant:3,fecha:dia(2),hora:"09:00",total:60000,sena:30000,estado:"pendiente"},
+      {id:5,cli:"Marta G.",tel:"",prod:"tor",cant:1,fecha:dia(-2),hora:"18:00",total:42000,sena:42000,estado:"entregado"},
+      {id:6,cli:"Juli P.",tel:"",prod:"cup",cant:1,fecha:dia(-4),hora:"16:00",total:30000,sena:15000,estado:"entregado"},
+      {id:7,cli:"Ana B.",tel:"",prod:"alf",cant:2,fecha:dia(-6),hora:"11:00",total:40000,sena:40000,estado:"entregado"}
+    ]
+  };
+}
+
+let D;
+try { D = JSON.parse(localStorage.getItem(CLAVE)) || ejemplo(); } catch(e){ D = ejemplo(); }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(D)); } catch(e){} };
+
+const $ = s => document.querySelector(s);
+const pesos = v => "$ " + Math.round(v).toLocaleString("es-AR");
+const ins = id => D.insumos.find(i=>i.id===id);
+const rec = id => D.recetas.find(r=>r.id===id);
+const costoIng = r => r.ing.reduce((s,[id,c]) => { const i=ins(id); return s + (i ? c*i.p/i.q : 0); }, 0);
+const costoTotal = r => costoIng(r)*1.10 + r.horas*D.hora;
+const sugerido = r => costoTotal(r)*(1+D.ganancia);
+const saldo = p => p.total - p.sena;
+const fechaTxt = f => { const d=new Date(f+"T00:00"); const n=Math.round((d-hoy)/864e5);
+  if(n===0) return "Hoy"; if(n===1) return "Mañana"; if(n===-1) return "Ayer";
+  return d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"}); };
+const aviso = t => { const a=$("#aviso"); a.textContent=t; a.style.display="block"; clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.style.display="none",1800); };
+const wa = (tel, txt) => "https://wa.me/" + (tel||"") + "?text=" + encodeURIComponent(txt);
+
+function chipEstado(p){
+  if(p.estado==="entregado") return saldo(p)>0 ? '<span class="chip no">Entregado · debe</span>' : '<span class="chip ok">Entregado y cobrado</span>';
+  if(p.estado==="listo") return '<span class="chip ma">Listo para entregar</span>';
+  return '<span class="chip">Por hacer</span>';
+}
+
+function tarjetaPedido(p){
+  const r = rec(p.prod);
+  const msg = saldo(p)>0
+    ? `¡Hola ${p.cli}! Te recuerdo tu pedido de ${r?r.n:""} para ${fechaTxt(p.fecha).toLowerCase()} a las ${p.hora}. Queda un saldo de ${pesos(saldo(p))}. ¡Gracias! 🧁`
+    : `¡Hola ${p.cli}! Tu pedido de ${r?r.n:""} está confirmado para ${fechaTxt(p.fecha).toLowerCase()} a las ${p.hora}. ¡Gracias! 🧁`;
+  return `<div class="card">
+    <div class="fila"><div><div class="t">${p.cli}</div><div class="sub">${p.cant} × ${r?r.n:"?"} · ${fechaTxt(p.fecha)} ${p.hora}</div></div>${chipEstado(p)}</div>
+    <div class="sub">Total ${pesos(p.total)} · seña ${pesos(p.sena)} · <b style="color:${saldo(p)>0?'#8a3020':'#3d4a2c'}">${saldo(p)>0?'falta '+pesos(saldo(p)):'pagado'}</b></div>
+    <div class="acciones">
+      ${p.estado==="pendiente"?`<button class="btn" onclick="estado(${p.id},'listo')">✔ Está listo</button>`:""}
+      ${p.estado!=="entregado"?`<button class="btn" onclick="estado(${p.id},'entregado')">📦 Entregado</button>`:""}
+      ${saldo(p)>0?`<button class="btn" onclick="cobrar(${p.id})">💵 Cobré el saldo</button>`:""}
+      <a class="btn w" href="${wa(p.tel,msg)}" target="_blank" rel="noopener">💬 Recordatorio</a>
+    </div></div>`;
+}
+
+const V = {
+  hoy(){
+    const deHoy = D.pedidos.filter(p=>p.fecha===dia(0) && p.estado!=="entregado");
+    const prox = D.pedidos.filter(p=>p.fecha>dia(0) && p.fecha<=dia(3)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    const porCobrar = D.pedidos.reduce((s,p)=>s+saldo(p),0);
+    const semana = D.pedidos.filter(p=>p.fecha>=dia(-6) && p.fecha<=dia(0)).reduce((s,p)=>s+p.total,0);
+    const pierde = D.recetas.filter(r=>r.cobro < sugerido(r));
+    return `
+      <div class="kpis">
+        <div class="kpi"><span>Para entregar hoy</span><b>${deHoy.length}</b></div>
+        <div class="kpi ${porCobrar>0?'alerta':''}"><span>Te deben</span><b>${pesos(porCobrar)}</b></div>
+        <div class="kpi"><span>Vendido en 7 días</span><b>${pesos(semana)}</b></div>
+        <div class="kpi ${pierde.length?'alerta':''}"><span>Precios para revisar</span><b>${pierde.length}</b></div>
+      </div>
+      <h2>Hoy</h2>${deHoy.map(tarjetaPedido).join("") || '<div class="vacio">Nada para entregar hoy 🎉</div>'}
+      <h2>Próximos 3 días</h2>${prox.map(tarjetaPedido).join("") || '<div class="vacio">Sin pedidos</div>'}
+      <button class="btn p full" onclick="nuevoPedido()">＋ Anotar un pedido</button>`;
+  },
+  pedidos(){
+    const f = V.filtro || "pendientes";
+    let l = D.pedidos.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    if(f==="pendientes") l = l.filter(p=>p.estado!=="entregado");
+    if(f==="deben") l = l.filter(p=>saldo(p)>0);
+    if(f==="entregados") l = l.filter(p=>p.estado==="entregado").reverse();
+    const b = (k,t) => `<button class="${f===k?'on':''}" onclick="V.filtro='${k}';ver('pedidos')">${t}</button>`;
+    return `<h2>Pedidos</h2><div class="seg">${b("pendientes","Por entregar")}${b("deben","Me deben")}${b("entregados","Entregados")}${b("todos","Todos")}</div>
+      ${l.map(tarjetaPedido).join("") || '<div class="vacio">No hay pedidos acá</div>'}
+      <button class="btn p full" onclick="nuevoPedido()">＋ Anotar un pedido</button>`;
+  },
+  precios(){
+    return `<h2>¿Cuánto cobrar?</h2>
+      <div class="sub" style="margin:-4px 0 12px">Costo = ingredientes + 10% de luz y gas + tus horas a ${pesos(D.hora)}. Precio = costo + ${Math.round(D.ganancia*100)}% de ganancia. Si sube un insumo, se recalcula solo.</div>
+      ${D.recetas.map(r=>{
+        const c=costoTotal(r), s=sugerido(r);
+        const est = r.cobro>=s ? ['ok','✅ Bien'] : r.cobro>=c ? ['ma','⚠️ Subir precio'] : ['no','🔴 Pierdes plata'];
+        return `<div class="card"><div class="fila"><div class="t">${r.n}</div><span class="chip ${est[0]}">${est[1]}</span></div>
+          <table>
+            <tr><td>Ingredientes y packaging</td><td class="n">${pesos(costoIng(r))}</td></tr>
+            <tr><td>Tus horas (${r.horas} h)</td><td class="n">${pesos(r.horas*D.hora)}</td></tr>
+            <tr><td><b>Costo total</b></td><td class="n"><b>${pesos(c)}</b></td></tr>
+            <tr><td>Lo que cobras hoy</td><td class="n"><input class="num" inputmode="numeric" value="${r.cobro}" onchange="setCobro('${r.id}',this.value)"></td></tr>
+          </table>
+          <div class="precio"><span>Precio sugerido</span><b>${pesos(s)}</b></div>
+          <div class="sub" style="margin-top:6px">Por porción o unidad: ${pesos(s/r.rinde)}</div></div>`;
+      }).join("")}
+      <div class="card"><div class="t">Tus valores</div>
+        <table><tr><td>Valor de tu hora</td><td class="n"><input class="num" inputmode="numeric" value="${D.hora}" onchange="D.hora=+this.value||0;guardar();ver('precios')"></td></tr>
+        <tr><td>Ganancia que quieres (%)</td><td class="n"><input class="num" inputmode="numeric" value="${Math.round(D.ganancia*100)}" onchange="D.ganancia=(+this.value||0)/100;guardar();ver('precios')"></td></tr></table></div>`;
+  },
+  insumos(){
+    const l = D.insumos.slice().sort((a,b)=>(b.p/b.ant)-(a.p/a.ant));
+    return `<h2>Insumos</h2><div class="sub" style="margin:-4px 0 12px">Cuando compras, cambia el precio del paquete. Los precios de tus productos se actualizan solos.</div>
+      ${l.map(i=>{ const v=i.p/i.ant-1;
+        return `<div class="card"><div class="fila"><div><div class="t">${i.n}</div><div class="sub">Paquete de ${i.q.toLocaleString("es-AR")} ${i.u} · ${pesos(i.p/i.q*(i.u==="u"?1:100))} ${i.u==="u"?"c/u":"cada 100 "+i.u}</div></div>
+        ${v>0.0001?`<span class="chip ${v>0.1?'no':'ma'}">subió ${Math.round(v*100)}%</span>`:'<span class="chip ok">igual</span>'}</div>
+        <div class="acciones"><span class="sub">Precio del paquete</span><input class="num" inputmode="numeric" value="${i.p}" onchange="setInsumo('${i.id}',this.value)"></div></div>`;}).join("")}`;
+  },
+  numeros(){
+    const mes = D.pedidos.filter(p=>p.fecha.slice(0,7)===dia(0).slice(0,7));
+    const vendido = mes.reduce((s,p)=>s+p.total,0);
+    const cobrado = mes.reduce((s,p)=>s+p.sena,0);
+    const costo = mes.reduce((s,p)=>{const r=rec(p.prod);return s+(r?costoIng(r)*1.1*p.cant:0)},0);
+    const porProd = D.recetas.map(r=>({n:r.n,v:mes.filter(p=>p.prod===r.id).reduce((s,p)=>s+p.total,0)})).sort((a,b)=>b.v-a.v);
+    const max = Math.max(1,...porProd.map(x=>x.v));
+    return `<h2>Números del mes</h2>
+      <div class="kpis">
+        <div class="kpi"><span>Vendido</span><b>${pesos(vendido)}</b></div>
+        <div class="kpi"><span>Ya cobrado</span><b>${pesos(cobrado)}</b></div>
+        <div class="kpi"><span>Gastado en insumos</span><b>${pesos(costo)}</b></div>
+        <div class="kpi"><span>Te queda (sin tus horas)</span><b>${pesos(vendido-costo)}</b></div>
+      </div>
+      <h2>Lo que más vendes</h2>
+      <div class="card">${porProd.map(x=>`<div style="margin:8px 0"><div class="fila"><span>${x.n}</span><b>${pesos(x.v)}</b></div><div class="barra"><div style="width:${x.v/max*100}%"></div></div></div>`).join("")}</div>`;
+  }
+};
+
+function ver(v){
+  V.actual = v;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  $("#vista").innerHTML = V[v]();
+  window.scrollTo(0,0);
+}
+function estado(id,e){ const p=D.pedidos.find(x=>x.id===id); p.estado=e; guardar(); aviso(e==="listo"?"Marcado como listo":"Marcado como entregado"); ver(V.actual); }
+function cobrar(id){ const p=D.pedidos.find(x=>x.id===id); p.sena=p.total; guardar(); aviso("Saldo cobrado 💵"); ver(V.actual); }
+function setCobro(id,v){ rec(id).cobro=+v||0; guardar(); ver("precios"); }
+function setInsumo(id,v){ const i=ins(id); if(+v && +v!==i.p){ i.ant=i.p; i.p=+v; guardar(); aviso("Precio actualizado: tus productos ya se recalcularon"); } ver("insumos"); }
+
+function nuevoPedido(){
+  const opts = D.recetas.map(r=>`<option value="${r.id}">${r.n} · ${pesos(r.cobro)}</option>`).join("");
+  $("#hoja").innerHTML = `<h2 style="margin-top:0">Anotar un pedido</h2>
+    <label>Cliente</label><input id="f-cli" placeholder="Nombre">
+    <label>WhatsApp (opcional)</label><input id="f-tel" inputmode="tel" placeholder="Ej: 5493411234567">
+    <label>Producto</label><select id="f-prod">${opts}</select>
+    <div class="dos"><div><label>Cantidad</label><input id="f-cant" type="number" min="1" value="1"></div>
+    <div><label>Seña</label><input id="f-sena" type="number" min="0" value="0"></div></div>
+    <div class="dos"><div><label>Día de entrega</label><input id="f-fecha" type="date" value="${dia(1)}"></div>
+    <div><label>Hora</label><input id="f-hora" type="time" value="17:00"></div></div>
+    <div class="acciones" style="margin-top:16px"><button class="btn" onclick="cerrar()">Cancelar</button><button class="btn p" style="flex:1;justify-content:center" onclick="guardarPedido()">Guardar pedido</button></div>`;
+  $("#modal").classList.add("on");
+}
+function cerrar(){ $("#modal").classList.remove("on"); }
+function guardarPedido(){
+  const cli=$("#f-cli").value.trim(); if(!cli){ aviso("Falta el nombre del cliente"); return; }
+  const prod=$("#f-prod").value, cant=Math.max(1,+$("#f-cant").value||1);
+  D.pedidos.push({id:Date.now(),cli,tel:$("#f-tel").value.replace(/\D/g,""),prod,cant,fecha:$("#f-fecha").value||dia(1),hora:$("#f-hora").value||"",total:rec(prod).cobro*cant,sena:Math.max(0,+$("#f-sena").value||0),estado:"pendiente"});
+  guardar(); cerrar(); aviso("Pedido anotado ✔"); ver(V.actual);
+}
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") cerrar(); });
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>ver(b.dataset.v));
+$("#reset").onclick = e => { e.preventDefault(); D=ejemplo(); guardar(); aviso("Volvimos a los datos de ejemplo"); ver("hoy"); };
+$("#quiero").href = wa(WHATSAPP_EB, "¡Hola! Vi la demo de la Libreta de la Pastelería y quiero la mía 🧁");
+ver("hoy");
+</script>
+</body>
+</html>
